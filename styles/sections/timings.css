@@ -1,0 +1,13 @@
+/* section:timings: gym operating hours */
+@layer template.sections {
+#timings .rc-slide { padding: var(--space-1); display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: clamp(28px, 4vw, 64px); }
+#timings .rc-text { display: grid; gap: 28px; align-content: start; padding-top: 18px; }
+#timings .rc-text .m-text-5 { max-width: 520px; color: var(--color-6); }
+#timings .rc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; max-width: 620px; }
+#timings .rc-list li { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--color-5); }
+#timings .rc-list .m-text { color: var(--color-6); font-size: 15px; }
+@media (max-width: 860px) {
+  #timings .rc-slide { grid-template-columns: 1fr; }
+  #timings .rc-list { grid-template-columns: 1fr; }
+}
+}

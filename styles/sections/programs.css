@@ -1,0 +1,13 @@
+/* section:programs: data-driven service cards */
+@layer template.sections {
+#programs .pg-slide { width: min(100%, 1180px); margin-left: auto; padding: var(--space-1); overflow: hidden; }
+#programs .pg-head { display: grid; gap: 12px; padding: 18px 0 clamp(32px, 4vw, 56px); }
+#programs .pg-head .m-text-5 { color: var(--color-6); max-width: 600px; }
+#programs .pg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+#programs .pg-card { display: flex; flex-direction: column; gap: 14px; padding: 32px 24px; background: var(--color-3); border: 1px solid color-mix(in srgb, var(--color-1) 10%, transparent); border-radius: 16px; }
+#programs .pg-info h3 { color: var(--color-1); margin-bottom: 6px; }
+#programs .pg-info p { color: var(--color-6); font-size: 13px; line-height: 1.4; }
+@media (max-width: 860px) {
+  #programs .pg-grid { grid-template-columns: 1fr; }
+}
+}

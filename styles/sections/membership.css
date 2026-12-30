@@ -1,0 +1,28 @@
+/* section:membership: gym membership plans in ruled columns */
+@layer template.sections {
+#membership .mb-slide { width: min(100%, 1180px); margin-left: auto; padding: var(--space-1); overflow: hidden; }
+#membership .mb-head { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 20px 48px; align-items: end; padding: 18px 0 clamp(32px, 4vw, 56px); }
+#membership .mb-head .m-text-5 { color: var(--color-6); }
+#membership .mb-plans { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--color-5); }
+#membership .mb-plan { display: flex; flex-direction: column; gap: 0; padding: 0; background: var(--color-1); border: 1px solid var(--color-5); border-radius: 16px; overflow: hidden; }
+#membership .mb-plan:nth-child(even) { border-left: 1px solid var(--color-5); }
+#membership .mb-plan:nth-child(n + 3) { border-top: 1px solid var(--color-5); }
+#membership .mb-plan:nth-child(1) { border-left: 4px solid var(--color-5); }
+#membership .mb-plan:nth-child(2) { border-left: 4px solid var(--color-7); }
+#membership .mb-plan:nth-child(3) { border-left: 4px solid var(--color-3); }
+#membership .mb-plan:nth-child(4) { border-left: 4px solid var(--color-6); }
+#membership .mb-plan__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid color-mix(in srgb, var(--color-5) 30%, transparent); }
+#membership .mb-plan__head h3 { margin: 0; }
+#membership .mb-price { display: flex; align-items: baseline; gap: 10px; padding: 24px; }
+#membership .mb-price .m-text-3 { font-size: clamp(36px, 3.6vw, 52px); line-height: 1; }
+#membership .mb-for { color: var(--color-6); padding: 0 24px 16px; margin: 0; }
+#membership .mb-inc { display: grid; margin-bottom: auto; padding: 0 24px; }
+#membership .mb-inc li { padding: 10px 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: 15px; }
+#membership .mb-plan .m-btn { align-self: flex-start; margin: 24px; }
+@media (max-width: 860px) {
+  #membership .mb-head { grid-template-columns: 1fr; }
+  #membership .mb-plans { grid-template-columns: minmax(0, 1fr); }
+  #membership .mb-plan:nth-child(even) { border-left: 0; }
+  #membership .mb-plan:nth-child(n + 2) { border-top: 1px solid var(--color-5); }
+}
+}

@@ -1,0 +1,17 @@
+/* section:membership-enquiry: frontend demo enquiry form */
+@layer template.sections {
+#enquiry .me-slide { width: min(100%, 1180px); margin-left: auto; padding: var(--space-1); overflow: hidden; }
+#enquiry .me-head { display: grid; gap: 12px; padding: 18px 0 clamp(32px, 4vw, 56px); }
+#enquiry .me-head .m-text-5 { color: var(--color-6); max-width: 600px; }
+#enquiry .me-grid { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: 40px 64px; padding-top: clamp(32px, 4vw, 56px); align-items: start; }
+#enquiry .me-form { display: grid; gap: 16px; }
+#enquiry .me-field { display: grid; gap: 16px; }
+#enquiry .me-wide { grid-column: 1 / -1; }
+#enquiry .me-send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
+#enquiry .me-status { color: var(--color-6); min-height: 1.35em; }
+#enquiry .me-note { display: flex; flex-direction: column; gap: 12px; color: color-mix(in srgb, var(--color-1) 75%, transparent); }
+#enquiry .me-note .m-text { margin: 0; }
+@media (max-width: 860px) {
+  #enquiry .me-grid { grid-template-columns: 1fr; }
+}
+}

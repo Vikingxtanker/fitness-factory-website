@@ -1,0 +1,62 @@
+/* section:hero: Fitness Factory hero — dark cover, gym photo, stepped headline, two CTAs */
+@layer template.sections {
+#hero { position: relative; overflow: hidden; }
+#hero .hg-cover { position: sticky; top: 0; height: 100svh; padding: 84px var(--space-2) var(--space-2); }
+#hero .hg-ground {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-5) 10%, transparent), color-mix(in srgb, var(--color-2) 30%, transparent) 70%, var(--color-2));
+}
+#hero .hg-frame { position: relative; height: 100%; }
+#hero .hg-slide { position: relative; height: 100%; overflow: hidden; container-type: inline-size; }
+#hero .hg-photo { position: absolute; inset: 0 45% 0 0; overflow: hidden; }
+#hero .hg-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; filter: saturate(.5) contrast(1.1); }
+#hero .hg-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-2) 20%, transparent) 0%, color-mix(in srgb, var(--color-2) 45%, transparent) 70%, var(--color-2) 100%);
+}
+#hero .hg-dim { position: absolute; inset: 0; z-index: 4; background: var(--color-2); opacity: 0; pointer-events: none; }
+#hero .hg-ring {
+  position: absolute; z-index: 1; width: 64cqw; aspect-ratio: 1; left: 50%; top: 50%; margin: -32cqw 0 0 -24cqw;
+  border: 1px solid color-mix(in srgb, var(--color-1) 20%, transparent); border-radius: 50%; pointer-events: none;
+}
+#hero .hg-orb { position: absolute; width: 4.6cqw; left: 50%; top: 0; margin: -2.3cqw 0 0 -2.3cqw; }
+#hero .hg-title { position: absolute; z-index: 2; left: 6%; top: 14%; right: 4%; color: var(--color-1); font-size: 10cqw; line-height: .85; }
+#hero .hg-line { display: block; width: max-content; max-width: 100%; font-size: min(1em, calc(86cqw / (var(--len) * .52))); }
+#hero .hg-line--2 { margin-left: 2.5em; }
+#hero .hg-line__in { display: block; }
+#hero .hg-meta { position: absolute; z-index: 2; right: var(--space-1); bottom: var(--space-1); width: min(420px, 38%); display: grid; gap: 20px; }
+#hero .hg-meta .m-text-5 { color: color-mix(in srgb, var(--color-1) 85%, transparent); }
+#hero .hg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+#hero .hg-reveal { position: relative; z-index: 2; min-height: 100svh; padding: 84px var(--space-2) var(--space-2); display: flex; flex-direction: column; justify-content: center; background: var(--color-3); }
+#hero .hg-title2 { font-size: min(12cqw, calc(90cqw / (var(--len) * .42))); line-height: 1.05; color: var(--color-1); }
+#hero .hg-orb2 { position: absolute; z-index: 1; width: clamp(200px, 25vw, 360px); right: -10%; top: 25%; }
+#hero .hg-cols { position: relative; z-index: 2; max-width: 700px; margin-top: 40px; display: grid; gap: 20px; }
+#hero .hg-cols .m-text { color: color-mix(in srgb, var(--color-1) 70%, transparent); }
+#hero .hg-cols .m-link { color: var(--color-5); justify-self: start; width: max-content; }
+@media (max-width: 767px) {
+  #hero .hg-cover { padding-top: 76px; }
+  #hero .hg-photo { inset: 0 0 48% 0; }
+  #hero .hg-photo::after { background: linear-gradient(180deg, color-mix(in srgb, var(--color-2) 20%, transparent), color-mix(in srgb, var(--color-2) 64%, transparent) 42%, var(--color-2)); }
+  #hero .hg-ring { width: 120cqw; margin: -60cqw 0 0 -70cqw; top: 48%; }
+  #hero .hg-orb { width: 9cqw; margin: -4.5cqw 0 0 -4.5cqw; }
+  #hero .hg-title { top: 30%; left: 6%; font-size: 15cqw; }
+  #hero .hg-line { font-size: min(1em, calc(88cqw / (var(--len) * .52))); }
+  #hero .hg-line--2 { margin-left: 1.2em; }
+  #hero .hg-meta { left: var(--space-1); width: auto; gap: 16px; }
+  #hero .hg-reveal { padding-top: 76px; padding-bottom: 44px; }
+  #hero .hg-title2 { font-size: min(13cqw, calc(88cqw / (var(--len) * .42))); }
+  #hero .hg-orb2 { width: 48vw; right: -30%; top: 18%; }
+  #hero .hg-cols { gap: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hg-frame-in { from { clip-path: inset(3% 2.5% 3% 2.5%); } to { clip-path: inset(0); } }
+  @keyframes hg-line-in { from { transform: translateX(-.45em); } to { transform: none; } }
+  @keyframes hg-orbit { to { transform: rotate(360deg); } }
+  @keyframes hg-pan { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.12) translateX(-3%); } }
+  #hero .hg-frame { animation: hg-frame-in 1s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #hero .hg-line__in { animation: hg-line-in 1s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #hero .hg-line--2 .hg-line__in { animation-delay: .08s; }
+  #hero .hg-ring { animation: hg-orbit 26s linear infinite; }
+  #hero .hg-photo img { animation: hg-pan 9s ease-in-out infinite alternate; }
+}
+}

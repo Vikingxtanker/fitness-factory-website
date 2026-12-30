@@ -1,0 +1,11 @@
+/* section:testimonials: gym testimonials section */
+@layer template.sections {
+#testimonials .st-slide { width: min(100%, 1040px); padding: var(--space-1); display: grid; gap: clamp(36px, 5vw, 72px); }
+#testimonials .st-label { padding-top: 6px; color: var(--color-6); }
+#testimonials .st-main { display: grid; gap: 28px; max-width: 900px; }
+#testimonials .st-main-item { margin: 0; padding-bottom: 24px; border-bottom: 1px solid color-mix(in srgb, var(--color-1) 22%, transparent); }
+#testimonials .st-main-item:last-child { border-bottom: 0; padding-bottom: 0; }
+#testimonials .st-main blockquote { margin: 0 0 14px; }
+#testimonials .st-main figcaption { color: var(--color-6); }
+@media (max-width: 860px) { }
+}

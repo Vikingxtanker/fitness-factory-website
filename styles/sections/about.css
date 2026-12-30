@@ -1,0 +1,21 @@
+/* section:about: Fitness Factory introduction — verified info, photo, facts */
+@layer template.sections {
+#about .ab-slide { width: min(100%, 1180px); margin-left: auto; padding: var(--space-1); overflow: hidden; }
+#about .ab-head { display: grid; gap: 12px; padding: 18px 0 clamp(32px, 4vw, 56px); }
+#about .ab-head .m-text-5 { color: var(--color-6); max-width: 600px; }
+#about .ab-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; align-items: start; }
+#about .ab-photo { position: relative; overflow: hidden; border-radius: 12px; }
+#about .ab-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.6) contrast(1.05); aspect-ratio: 3/4; }
+#about .ab-text { display: flex; flex-direction: column; gap: 20px; }
+#about .ab-text h3 { color: var(--color-2); }
+#about .ab-text .m-text { color: var(--color-6); }
+#about .ab-facts { display: grid; gap: 16px; margin-top: 8px; }
+#about .ab-facts li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; color: var(--color-6); }
+#about .ab-facts li span { min-width: 0; overflow-wrap: anywhere; }
+#about .ab-facts strong { color: var(--color-2); }
+@media (max-width: 860px) {
+  #about .ab-body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #about .ab-body > * { min-width: 0; }
+  #about .ab-photo { aspect-ratio: 4/3; max-height: 400px; }
+}
+}
